@@ -102,9 +102,20 @@
   <section data-for="ios-safari" aria-labelledby="ios-safari-h">
     <h2 id="ios-safari-h">Safari on iPhone or iPad</h2>
 
+    <div class="group">
+      <h3>Recommended: the Userscripts app</h3>
+      <p>Adds the columns by itself on every roster page and keeps itself up to date.</p>
+      <ol>
+        <li>Install the free <b>Userscripts</b> app from the App Store.</li>
+        <li>Open it, tap <span class="ui">Change Userscripts Directory</span> and choose a folder <b>On My iPhone</b>. Avoid iCloud Drive and OneDrive folders, where installs can fail with "failed to write to disk".</li>
+        <li>Turn it on under Settings → Apps → Safari → Extensions → Userscripts, and allow it on mondaynightpinball.com.</li>
+        <li>Open the <a href="{{BASE}}mnp-roster-stats.user.js">userscript</a> in Safari, open the Userscripts extension menu and tap <span class="ui">Install</span>.</li>
+      </ol>
+    </div>
+
     <!--if-shortcut-link-->
     <div class="group">
-      <h3>Quickest: the MNP Stats shortcut</h3>
+      <h3>Or tap to run it: the MNP Stats shortcut</h3>
       <a class="button" href="{{SHORTCUT_URL}}">Add the MNP Stats shortcut</a>
       <ol>
         <li>Tap the button above, then tap <span class="ui">Add Shortcut</span>.</li>
@@ -114,8 +125,8 @@
     </div>
     <!--/if-shortcut-link-->
 
-    <!--if-shortcut-link--><details><summary>Or build the shortcut yourself</summary><!--/if-shortcut-link-->
-    <!--if-no-shortcut-link--><details open><summary>Quickest: build the MNP Stats shortcut</summary><!--/if-no-shortcut-link-->
+    <!--if-shortcut-link--><details><summary>Build the shortcut yourself instead</summary><!--/if-shortcut-link-->
+    <!--if-no-shortcut-link--><details><summary>Or tap to run it: build the MNP Stats shortcut</summary><!--/if-no-shortcut-link-->
       <ol>
         <li>Copy the shortcut code below.</li>
         <li>Open the <b>Shortcuts</b> app and tap <span class="ui">+</span> to start a new shortcut.</li>
@@ -131,11 +142,6 @@
         <p class="status" id="shortcut-status" role="status"></p>
       </div>
     </details>
-
-    <div class="group">
-      <h3>Runs on its own: the Userscripts app</h3>
-      <p>Install the free <b>Userscripts</b> app from the App Store and turn it on under Settings → Apps → Safari → Extensions. Then open the <a href="{{BASE}}mnp-roster-stats.user.js">userscript</a> in Safari, open the Userscripts extension menu and tap <span class="ui">Install</span>. After that the columns appear by themselves and the script updates itself.</p>
-    </div>
   </section>
 
   <!-- Bookmarklet: Chrome on phones, any browser on a computer -->
@@ -166,7 +172,7 @@
         <li>Tap <span class="ui">⋯</span> → <span class="ui">Bookmarks</span>, press and hold the new bookmark and choose <span class="ui">Edit Bookmark</span>.</li>
         <li>Rename it to <b>MNP Stats</b>. Clear the URL field, paste the code, and tap <span class="ui">Done</span>.</li>
       </ol>
-      <p class="note" data-for="ios-other">In Safari, the shortcut is easier. Use <button type="button" class="link" data-show-all>Show all options</button> to see it.</p>
+      <p class="note" data-for="ios-other">In Safari, the Userscripts app is easier. Use <button type="button" class="link" data-show-all>Show all options</button> to see it.</p>
     </div>
     <div class="group" data-for="desktop">
       <h3>Save it on a computer</h3>
