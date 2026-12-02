@@ -1,4 +1,4 @@
-<title>MNP Roster Stats</title>
+<title>{{TITLE}}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
 <style>
@@ -43,6 +43,7 @@
   p { margin: 0; }
   .lede { color: var(--muted); max-width: 34rem; }
   section, .group { display: grid; gap: 12px; }
+  .eyebrow a { color: inherit; }
   .eyebrow { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; color: var(--hi); }
 
   .platform {
@@ -88,9 +89,9 @@
 
 <main>
   <header style="display:grid;gap:8px">
-    <span class="eyebrow">Monday Night Pinball · v{{VERSION}}</span>
-    <h1>MNP Roster Stats</h1>
-    <p class="lede">Adds <b>Points</b> and <b>POPS</b> columns to any match's team roster page, so you can see how everyone's doing while the match is on.</p>
+    <span class="eyebrow"><a href="{{BASE}}">Pinball mods</a> · {{SITE}} · v{{VERSION}}</span>
+    <h1>{{TITLE}}</h1>
+    <p class="lede">{{SUMMARY}}</p>
   </header>
 
   <p class="platform" id="platform" hidden>
@@ -104,37 +105,37 @@
 
     <div class="group">
       <h3>Recommended: the Userscripts app</h3>
-      <p>Adds the columns by itself on every roster page and keeps itself up to date.</p>
+      <p>Adds {{THING}} by itself on every {{PAGE}} and keeps itself up to date.</p>
       <ol>
         <li>Install the free <b>Userscripts</b> app from the App Store.</li>
         <li>Open it, tap <span class="ui">Change Userscripts Directory</span> and choose a folder <b>On My iPhone</b>. Avoid iCloud Drive and OneDrive folders, where installs can fail with "failed to write to disk".</li>
-        <li>Turn it on under Settings → Apps → Safari → Extensions → Userscripts, and allow it on mondaynightpinball.com.</li>
-        <li>Open the <a href="{{BASE}}mnp-roster-stats.user.js">userscript</a> in Safari, open the Userscripts extension menu and tap <span class="ui">Install</span>.</li>
+        <li>Turn it on under Settings → Apps → Safari → Extensions → Userscripts, and allow it on {{SITE_HOST}}.</li>
+        <li>Open the <a href="{{BASE}}{{FILE}}.user.js">userscript</a> in Safari, open the Userscripts extension menu and tap <span class="ui">Install</span>.</li>
       </ol>
     </div>
 
     <!--if-shortcut-link-->
     <div class="group">
-      <h3>Or tap to run it: the MNP Stats shortcut</h3>
-      <a class="button" href="{{SHORTCUT_URL}}">Add the MNP Stats shortcut</a>
+      <h3>Or tap to run it: the {{SHORT_NAME}} shortcut</h3>
+      <a class="button" href="{{SHORTCUT_URL}}">Add the {{SHORT_NAME}} shortcut</a>
       <ol>
         <li>Tap the button above, then tap <span class="ui">Add Shortcut</span>.</li>
-        <li>Open a team roster page, tap <span class="ui">Share</span> and choose <b>MNP Stats</b>. The first time, allow it to access mondaynightpinball.com.</li>
+        <li>Open {{PAGE_FULL}}, tap <span class="ui">Share</span> and choose <b>{{SHORT_NAME}}</b>. The first time, allow it to access {{SITE_HOST}}.</li>
       </ol>
       <p class="note">It loads the latest version every time, so there's nothing to update. If it says running scripts isn't allowed, go to Settings → Apps → Shortcuts → Advanced and turn on <span class="ui">Allow Running Scripts</span>.</p>
     </div>
     <!--/if-shortcut-link-->
 
     <!--if-shortcut-link--><details><summary>Build the shortcut yourself instead</summary><!--/if-shortcut-link-->
-    <!--if-no-shortcut-link--><details><summary>Or tap to run it: build the MNP Stats shortcut</summary><!--/if-no-shortcut-link-->
+    <!--if-no-shortcut-link--><details><summary>Or tap to run it: build the {{SHORT_NAME}} shortcut</summary><!--/if-no-shortcut-link-->
       <ol>
         <li>Copy the shortcut code below.</li>
         <li>Open the <b>Shortcuts</b> app and tap <span class="ui">+</span> to start a new shortcut.</li>
         <li>Tap <span class="ui">Search Actions</span>, search for <b>Run JavaScript on Webpage</b> and add it.</li>
         <li>In that action, select all the sample code and paste the shortcut code over it.</li>
         <li>Tap <span class="ui">ⓘ</span> (or the name at the top → <span class="ui">Details</span>) and turn on <span class="ui">Show in Share Sheet</span>. If the action doesn't read "Run JavaScript on Shortcut Input", tap its web page field and choose <span class="ui">Shortcut Input</span>.</li>
-        <li>Rename the shortcut <b>MNP Stats</b> and tap <span class="ui">Done</span>.</li>
-        <li>To use it, open a team roster page, tap <span class="ui">Share</span> and choose <b>MNP Stats</b>.</li>
+        <li>Rename the shortcut <b>{{SHORT_NAME}}</b> and tap <span class="ui">Done</span>.</li>
+        <li>To use it, open {{PAGE_FULL}}, tap <span class="ui">Share</span> and choose <b>{{SHORT_NAME}}</b>.</li>
       </ol>
       <div class="code-box">
         <textarea id="shortcut-code" class="wrap" readonly spellcheck="false" aria-label="Shortcut code">{{SHORTCUT_JS}}</textarea>
@@ -147,12 +148,12 @@
   <!-- Bookmarklet: Chrome on phones, any browser on a computer -->
   <section data-for="ios-chrome ios-other android-chrome desktop" aria-labelledby="bm-h">
     <h2 id="bm-h">Bookmarklet</h2>
-    <p>A bookmark that adds the columns when you tap it. It loads the latest version every time, so you only set it up once.</p>
+    <p>A bookmark that adds {{THING}} when you tap it. It loads the latest version every time, so you only set it up once.</p>
     <div class="code-box">
       <textarea id="bm-code" readonly spellcheck="false" aria-label="Bookmarklet code">{{BOOKMARKLET}}</textarea>
       <div class="actions">
         <button type="button" data-copy="bm-code" data-status="bm-status">Copy code</button>
-        <a class="drag" id="drag" data-for="desktop" href="{{BOOKMARKLET}}" title="Drag to your bookmarks bar">MNP Stats</a>
+        <a class="drag" id="drag" data-for="desktop" href="{{BOOKMARKLET}}" title="Drag to your bookmarks bar">{{SHORT_NAME}}</a>
       </div>
       <p class="status" id="bm-status" role="status"></p>
     </div>
@@ -162,7 +163,7 @@
       <ol>
         <li>Open any web page, tap <span class="ui">⋮</span> and tap the <span class="ui">☆</span> star to bookmark it.</li>
         <li>Tap <span class="ui">⋮</span> → <span class="ui">Bookmarks</span>, tap <span class="ui">⋮</span> next to the new bookmark and choose <span class="ui">Edit</span>.</li>
-        <li>Rename it to <b>MNP Stats</b>. Clear the URL field, paste the code, and go back to save.</li>
+        <li>Rename it to <b>{{SHORT_NAME}}</b>. Clear the URL field, paste the code, and go back to save.</li>
       </ol>
     </div>
     <div class="group" data-for="ios-chrome ios-other">
@@ -170,21 +171,21 @@
       <ol>
         <li>Open any web page, tap <span class="ui">⋯</span> and choose <span class="ui">Add to Bookmarks</span>.</li>
         <li>Tap <span class="ui">⋯</span> → <span class="ui">Bookmarks</span>, press and hold the new bookmark and choose <span class="ui">Edit Bookmark</span>.</li>
-        <li>Rename it to <b>MNP Stats</b>. Clear the URL field, paste the code, and tap <span class="ui">Done</span>.</li>
+        <li>Rename it to <b>{{SHORT_NAME}}</b>. Clear the URL field, paste the code, and tap <span class="ui">Done</span>.</li>
       </ol>
       <p class="note" data-for="ios-other">In Safari, the Userscripts app is easier. Use <button type="button" class="link" data-show-all>Show all options</button> to see it.</p>
     </div>
     <div class="group" data-for="desktop">
       <h3>Save it on a computer</h3>
-      <p>Drag the <b>MNP Stats</b> button to your bookmarks bar. If Chrome sync is on, it shows up on your phone too.</p>
+      <p>Drag the <b>{{SHORT_NAME}}</b> button to your bookmarks bar. If Chrome sync is on, it shows up on your phone too.</p>
     </div>
 
     <div class="group">
       <h3>Use it</h3>
       <ol>
-        <li>Open a match and tap a team name to reach its roster (the address ends in <code>/home</code> or <code>/away</code>).</li>
-        <li data-for="ios-chrome ios-other android-chrome">Tap the address bar, type <b>MNP Stats</b>, and tap the bookmark in the suggestions. Opening it from the Bookmarks list doesn't run it.</li>
-        <li data-for="desktop">Click <b>MNP Stats</b> in your bookmarks bar.</li>
+        <li>{{OPEN_PAGE_STEP}}</li>
+        <li data-for="ios-chrome ios-other android-chrome">Tap the address bar, type <b>{{SHORT_NAME}}</b>, and tap the bookmark in the suggestions. Opening it from the Bookmarks list doesn't run it.</li>
+        <li data-for="desktop">Click <b>{{SHORT_NAME}}</b> in your bookmarks bar.</li>
       </ol>
     </div>
   </section>
@@ -195,9 +196,9 @@
     <p data-for="android-chrome" class="note">Want it to run by itself, with no tapping? Firefox can do that.</p>
     <ol>
       <li>In Firefox, tap <span class="ui">⋮</span> → <span class="ui">Extensions</span> and add <b>Violentmonkey</b> or <b>Tampermonkey</b>.</li>
-      <li>Open the <a href="{{BASE}}mnp-roster-stats.user.js">userscript</a> and tap <span class="ui">Install</span>.</li>
+      <li>Open the <a href="{{BASE}}{{FILE}}.user.js">userscript</a> and tap <span class="ui">Install</span>.</li>
     </ol>
-    <p class="note">The columns then appear on every roster page, and the script updates itself.</p>
+    <p class="note">{{AUTO_AFTER}}</p>
   </section>
 
   <!-- Computer -->
@@ -205,34 +206,15 @@
     <h2 id="desk-h">Runs on its own on a computer</h2>
     <div class="group">
       <h3>Chrome, Edge or Firefox with a userscript manager</h3>
-      <p>Install the <b>Tampermonkey</b> or <b>Violentmonkey</b> extension, then open the <a href="{{BASE}}mnp-roster-stats.user.js">userscript</a> and click <span class="ui">Install</span>. It updates itself.</p>
+      <p>Install the <b>Tampermonkey</b> or <b>Violentmonkey</b> extension, then open the <a href="{{BASE}}{{FILE}}.user.js">userscript</a> and click <span class="ui">Install</span>. It updates itself.</p>
     </div>
     <div class="group">
       <h3>Chrome without a userscript manager</h3>
-      <p>Download the <a href="{{BASE}}mnp-roster-stats.zip">extension zip</a> and unzip it. Go to <code>chrome://extensions</code>, turn on <span class="ui">Developer mode</span>, click <span class="ui">Load unpacked</span> and pick the unzipped folder.</p>
+      <p>Download the <a href="{{BASE}}{{FILE}}.zip">extension zip</a> and unzip it. Go to <code>chrome://extensions</code>, turn on <span class="ui">Developer mode</span>, click <span class="ui">Load unpacked</span> and pick the unzipped folder.</p>
     </div>
   </section>
 
-  <section aria-labelledby="ex-h">
-    <h2 id="ex-h">What it adds</h2>
-    <p class="note">Example from a real match, with player names replaced. The new columns are highlighted.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Name</th><th>Games</th><th class="new">Points</th><th class="new">POPS</th></tr></thead>
-        <tbody>
-          <tr><td>Player A (SUB)</td><td>(3)</td><td class="new">7.5</td><td class="new">0.938</td></tr>
-          <tr><td>Player B</td><td>(3)</td><td class="new">6</td><td class="new">0.750</td></tr>
-          <tr><td>Player C</td><td>(3)</td><td class="new">6</td><td class="new">0.706</td></tr>
-          <tr><td>Player D</td><td>(3)</td><td class="new">3.5</td><td class="new">0.438</td></tr>
-        </tbody>
-        <tfoot><tr><td>Team</td><td></td><td class="new">45</td><td class="new">0.549</td></tr></tfoot>
-      </table>
-    </div>
-    <details>
-      <summary>How POPS is calculated</summary>
-      <p>POPS is points earned divided by points available in the games a player has finished, shown as a decimal (0.750 means 75% of the available points). Each game is worth 2.5 points per player in rounds 1 and 4 (doubles) and 3 points in rounds 2 and 3 (singles). Games still in progress aren't counted.</p>
-    </details>
-  </section>
+  {{EXAMPLE}}
 </main>
 
 <script>

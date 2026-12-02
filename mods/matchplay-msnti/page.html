@@ -1,0 +1,20 @@
+  <section aria-labelledby="ex-h">
+    <h2 id="ex-h">What it adds</h2>
+    <p class="note">Example from a real series that keeps each player's best 15 results, with player names replaced. The new column is highlighted.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Player</th><th class="new">MSNTI</th><th>Result</th><th>#46</th><th>#47</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Player A</td><td class="new">96</td><td>1480</td><td>–</td><td>100</td></tr>
+          <tr><td>8</td><td>Player B</td><td class="new">67</td><td>1200</td><td>95</td><td>85</td></tr>
+          <tr><td>9</td><td>Player C</td><td class="new">57</td><td>1144</td><td>–</td><td>–</td></tr>
+          <tr><td>14</td><td>Player D</td><td class="new">1</td><td>865</td><td>75</td><td>69</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details>
+      <summary>How MSNTI is calculated</summary>
+      <p>MSNTI is the lowest score in the tournament being played that would raise a player's Result. With "best 15 kept", Result is the sum of a player's 15 best scores, so a new score has to beat the lowest of those 15: Player C's lowest counted score is 56, so they need 57. A player with fewer than 15 results gets a 1, because any score adds to their Result.</p>
+      <p>If the rightmost tournament is still in progress, its live scores are left out, since that's the one you're playing. Hover over or tap and hold an MSNTI value to see the lowest counted score behind it. Series that drop each player's worst results, or use every result, are handled too.</p>
+    </details>
+  </section>

@@ -1,0 +1,24 @@
+<title>Pinball Mods</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+{{STYLE}}
+<style>
+  .mods { display: grid; gap: 16px; }
+  .mod {
+    display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; padding: 16px;
+  }
+  .mod h2 { color: var(--fg); }
+</style>
+
+<main>
+  <header style="display:grid;gap:8px">
+    <span class="eyebrow">Client-side add-ons</span>
+    <h1>Pinball Mods</h1>
+    <p class="lede">Small add-ons that put extra stats on pinball league and tournament sites. Each one runs in your own browser and only changes how the page looks to you.</p>
+  </header>
+
+  <div class="mods">
+{{MODS}}
+  </div>
+</main>

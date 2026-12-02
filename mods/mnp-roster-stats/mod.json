@@ -1,0 +1,15 @@
+{
+  "site": "Monday Night Pinball",
+  "siteHost": "mondaynightpinball.com",
+  "shortName": "MNP Stats",
+  "summary": "Adds <b>Points</b> and <b>POPS</b> columns to any match's team roster page, so you can see how everyone's doing while the match is on.",
+  "thing": "the columns",
+  "page": "roster page",
+  "pageFull": "a team roster page",
+  "openPageStep": "Open a match and tap a team name to reach its roster (the address ends in <code>/home</code> or <code>/away</code>).",
+  "autoAfter": "The columns then appear on every roster page, and the script updates itself.",
+  "doneSelector": "table[data-mnp-stats]",
+  "wrongPageMessage": "MNP Roster Stats: open a team roster page first (a match page ending in /home or /away).",
+  "legacyFiles": true,
+  "shortcutUrl": ""
+}

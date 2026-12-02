@@ -1,0 +1,15 @@
+{
+  "site": "Match Play Events",
+  "siteHost": "app.matchplay.events",
+  "shortName": "MSNTI",
+  "summary": "Adds an <b>MSNTI</b> (Minimum Score Needed To Improve) column to Match Play series standings: the lowest score in tonight's tournament that would raise each player's Result.",
+  "thing": "the column",
+  "page": "series page",
+  "pageFull": "a series standings page",
+  "openPageStep": "Open a series on app.matchplay.events (the address contains <code>/series/</code>).",
+  "autoAfter": "The column then appears on every series page, and the script updates itself.",
+  "doneSelector": "table[data-msnti-table]",
+  "wrongPageMessage": "MSNTI: open a series standings page on app.matchplay.events first.",
+  "legacyFiles": false,
+  "shortcutUrl": ""
+}
