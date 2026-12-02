@@ -68,18 +68,64 @@
     });
   }
 
-  // Series points by finishing place, for scorings whose table we know: "95% modified decay", worked out
-  // from real results (drops of 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, then 1 per place, so
-  // 100/95/90/85/81/77/73/70/67/64/62/60/58/57/56...), or a custom points list. Null otherwise.
+  // Series points by finishing place (the same whatever the field size), for scorings whose table we
+  // know or can tell from the setting's name. Match Play works these out on its server, so:
+  //  - "95% modified decay" and "90% decay" were worked out from real results (series 5315 and 5410).
+  //  - The others follow the pattern in their names: "50% decay" like 90% decay, "Linear 150"
+  //    (150/149/148...), "Top 25" (25/24/23...), "PAPA 200" (200/190/185/184...), "Eurovision"
+  //    (12/10/8/7/6...), and custom scoring's own points list.
+  // Places past the end of the table get 0. Null for any other scoring.
   function pointsByPlace(d) {
-    if (d.scoring === 'bg_95_pct_mod_de') {
+    var s = d.scoring || '';
+    var pts = [];
+    var m;
+    if (s === 'bg_95_pct_mod_de') {
+      // Drops of 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, then 1 per place: 100/95/90/85/81/77/73/70/67/64/62/60/58/57...
       var steps = [5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2];
-      var pts = [100];
+      pts = [100];
       while (pts[pts.length - 1] > 1) pts.push(pts[pts.length - 1] - (steps[pts.length - 1] || 1));
-      return pts;
+    } else if ((m = s.match(/^bg_(\d+)_percent_de$/))) {
+      // N% decay: 100 x (N/100)^(place - 1), rounded, e.g. 100/90/81/73/66/59...
+      for (var k = 0, v = 100; Math.round(v) >= 1; k++, v *= m[1] / 100) pts.push(Math.round(v));
+    } else if ((m = s.match(/^bg_(?:linear|top)_?(\d*)$/))) {
+      // Linear N (default 100) and Top N: N/N-1/N-2... down to 1.
+      for (var top = Number(m[1] || 100); top >= 1; top--) pts.push(top);
+    } else if ((m = s.match(/^bg_papa_?(\d*)$/))) {
+      // PAPA N (default 100): N, N-10, N-15, then 1 less per place.
+      var first = Number(m[1] || 100);
+      pts = [first, first - 10];
+      for (var p = first - 15; p >= 1; p--) pts.push(p);
+    } else if (s === 'bg_eurovision') {
+      pts = [12, 10, 8, 7, 6, 5, 4, 3, 2, 1];
+    } else if (d.scoringCustom && Array.isArray(d.scoringCustom.points)) {
+      pts = d.scoringCustom.points.map(Number);
     }
-    var custom = d.scoringCustom && d.scoringCustom.points;
-    return Array.isArray(custom) && custom.length ? custom.map(Number) : null;
+    if (!pts.length) return null;
+    while (pts.length < 300) pts.push(0);
+    return pts;
+  }
+
+  // Check a points table against the series' own completed tournaments: each one's scores, highest first,
+  // must split into runs of equal scores that each match a single place or a tie (the rounded average of
+  // the places it covers). Returns false at the first tournament the table can't explain.
+  function tableMatches(ladder, tournaments) {
+    return tournaments.every(function (byPlayer) {
+      var v = Object.keys(byPlayer).map(function (pid) { return Number(byPlayer[pid]); })
+        .sort(function (a, b) { return b - a; });
+      for (var p = 0; p < v.length;) {
+        var run = 1;
+        while (p + run < v.length && v[p + run] === v[p]) run++;
+        // A run of equal scores is one or more tie groups; take the longest group that fits, then repeat.
+        var matched = false;
+        for (var g = run; g >= 1 && !matched; g--) {
+          var sum = 0;
+          for (var i = p; i < p + g; i++) sum += ladder[i] || 0;
+          if (Math.round(sum / g) === v[p]) { p += g; matched = true; }
+        }
+        if (!matched) return false;
+      }
+      return true;
+    });
   }
 
   function ordinal(n) {
@@ -126,9 +172,14 @@
       });
     });
 
+    // Places are only shown when the points table reproduces this series' own completed tournaments.
+    var pastPoints = past.map(function (tid) { return points[tid] || {}; });
     var ladder = pointsByPlace(d);
-    // While a tournament is in progress, its field is known: if even last place would do, any finish will.
-    var fieldSize = live ? Object.keys(points[live.tournamentId] || {}).length : 0;
+    if (ladder && !tableMatches(ladder, pastPoints)) ladder = null;
+    // The field for the "any finish is enough" check: the tournament in progress, or else the largest so far.
+    var fieldSize = live
+      ? Object.keys(points[live.tournamentId] || {}).length
+      : Math.max.apply(null, [0].concat(pastPoints.map(function (t) { return Object.keys(t).length; })));
 
     var msnti = {};
     var thresholds = {};

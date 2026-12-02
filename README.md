@@ -34,9 +34,13 @@ score in the tournament being played that would raise each player's Result.
   out from results: for `bg_95_pct_mod_de` ("95% modified decay") points depend only on place, dropping
   by 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, then 1 per place (100/95/90/85/81/77/73/70/67/64/62/60/58/57...),
   and tied players share the average of their places' points, rounded half up. That reproduces all 47
-  tournaments of series 5315. Custom scoring uses the series' own points list; other scorings show no
-  place. Only two-way ties are considered; while a tournament is in progress, "any" also covers the case
-  where last place in its current field would be enough.
+  tournaments of series 5315. `bg_90_percent_de` ("90% decay") is 100 × 0.9^(place − 1), rounded, which
+  reproduces all 11 tournaments of series 5410. Tables for `bg_50_percent_de`, `bg_linear[_N]`,
+  `bg_top_N`, `bg_papa[_N]` and `bg_eurovision` follow the pattern in their names and are unverified;
+  custom scoring uses the series' own points list; other scorings (CAX, Hella Heart, Past Times, INDISC,
+  PAPA Circuit, PAPA w/ Quick Decay) show no place. As a safeguard, a table is only used if it reproduces
+  the series' own completed tournaments. Only two-way ties are considered. "any" means even last place
+  would do, in the tournament in progress or, otherwise, in the series' largest field so far.
 - If the rightmost tournament column isn't `completed` (per `/api/tournaments/<id>`), its live scores are
   left out, because that's the tournament being played. While it's in progress, players with a score in
   that column (as the table shows it; "–" means they aren't playing) get their name, MSNTI and Result in
