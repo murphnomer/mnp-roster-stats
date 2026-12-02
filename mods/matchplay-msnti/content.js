@@ -169,17 +169,21 @@
         if (td.textContent !== text) td.textContent = text;
         var title = data.detail[pid] || '';
 
-        // Bold while a tournament is in progress; green when the live score already reaches MSNTI, red
-        // when it doesn't. Players with no score in it yet stay uncolored.
+        // Players in the tournament in progress (a number in its column rather than "–") get their name,
+        // MSNTI and Result in bold; MSNTI turns green when the live score already reaches it, red when
+        // it doesn't. Everyone else stays as normal.
         var liveCell = liveIdx !== -1 ? row.cells[liveIdx] : null;
         var live = liveCell ? parseFloat(liveCell.textContent.replace(/,/g, '')) : NaN;
+        var playing = !isNaN(live);
         var threshold = data.thresholds[pid];
-        var ahead = !isNaN(live) && threshold !== undefined && live > threshold;
-        var behind = !isNaN(live) && threshold !== undefined && live <= threshold;
-        td.classList.toggle('msnti-live', !!data.liveId);
+        var ahead = playing && threshold !== undefined && live > threshold;
+        var behind = playing && threshold !== undefined && live <= threshold;
+        [playerCell, td, td.nextElementSibling].forEach(function (cell) {
+          if (cell && cell.classList.contains('msnti-bold') !== playing) cell.classList.toggle('msnti-bold', playing);
+        });
         td.classList.toggle('msnti-ahead', ahead);
         td.classList.toggle('msnti-behind', behind);
-        if (!isNaN(live)) {
+        if (playing) {
           title += ' Current score in the tournament in progress: ' + fmt(live) +
             (ahead ? ' (enough to improve).' : ' (not enough yet).');
         }
@@ -196,7 +200,7 @@
     var style = document.createElement('style');
     style.id = 'msnti-style';
     style.textContent =
-      'td[data-msnti].msnti-live { font-weight: 700; }' +
+      'td.msnti-bold, td.msnti-bold a { font-weight: 700; }' +
       'td[data-msnti].msnti-ahead { color: rgb(4 120 87); }' +
       'td[data-msnti].msnti-behind { color: rgb(185 28 28); }' +
       '.dark td[data-msnti].msnti-ahead { color: rgb(52 211 153); }' +
