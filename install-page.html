@@ -13,6 +13,8 @@
     --accent: #0b7a75;
     --accent-fg: #ffffff;
     --hi: #b8620a;
+    --ok: #047857;
+    --bad: #b91c1c;
     --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
@@ -20,12 +22,12 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #10161e; --surface: #18212c; --fg: #e6ebf1; --muted: #9aa6b4; --line: #2a3644;
-      --accent: #3fb8b0; --accent-fg: #06201f; --hi: #f0a04b; color-scheme: dark;
+      --accent: #3fb8b0; --accent-fg: #06201f; --hi: #f0a04b; --ok: #34d399; --bad: #f87171; color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
     --bg: #10161e; --surface: #18212c; --fg: #e6ebf1; --muted: #9aa6b4; --line: #2a3644;
-    --accent: #3fb8b0; --accent-fg: #06201f; --hi: #f0a04b; color-scheme: dark;
+    --accent: #3fb8b0; --accent-fg: #06201f; --hi: #f0a04b; --ok: #34d399; --bad: #f87171; color-scheme: dark;
   }
   [hidden] { display: none !important; }
   body {

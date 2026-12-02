@@ -30,7 +30,9 @@ score in the tournament being played that would raise each player's Result.
   the lowest score that would still be counted, plus 1; it's 1 when the player has fewer counted results
   than that, since any score then adds to Result.
 - If the rightmost tournament column isn't `completed` (per `/api/tournaments/<id>`), its live scores are
-  left out, because that's the tournament being played.
+  left out, because that's the tournament being played. While it's in progress, MSNTI values are bold, and
+  green or red depending on whether the player's live score in that column (as the table shows it)
+  already reaches their MSNTI; players with no live score stay uncolored.
 - The site is a single-page app that redraws its own table, so the script watches the page and re-adds
   the column whenever a standings table is showing.
 

@@ -91,6 +91,7 @@
     });
 
     var msnti = {};
+    var thresholds = {};
     var detail = {};
     (d.standings || []).concat(d.players || []).forEach(function (p) {
       var pid = String(p.playerId);
@@ -104,6 +105,7 @@
       // To raise Result, the new score has to beat the lowest score that would still be counted.
       // With fewer counted results than that, any score above 0 adds to Result.
       var threshold = kept <= mine.length ? mine[kept - 1] : 0;
+      thresholds[pid] = threshold;
       msnti[pid] = whole ? fmt(threshold + 1) : '> ' + fmt(threshold);
       detail[pid] = threshold
         ? 'Lowest counted score: ' + fmt(threshold) + ' (' + keptText + ').'
@@ -112,7 +114,9 @@
 
     return {
       msnti: msnti,
+      thresholds: thresholds,
       detail: detail,
+      liveId: live ? String(live.tournamentId) : null,
       headerTitle: 'Minimum Score Needed To Improve: the lowest score in ' +
         (live ? live.name + ' (in progress, not counted here)' : 'the next tournament') +
         " that would raise the player's Result."
@@ -133,6 +137,14 @@
     }
     if (th && th.title !== data.headerTitle) th.title = data.headerTitle;
     var width = head.cells.length;
+    // While a tournament is in progress, compare each player's live score in its column (as the table
+    // shows it right now) with their MSNTI.
+    var liveIdx = -1;
+    if (data.liveId) {
+      addStyles();
+      var liveLink = head.querySelector('a[href*="/tournaments/' + data.liveId + '"]');
+      liveIdx = liveLink ? Array.prototype.indexOf.call(head.cells, liveLink.closest('th,td')) : -1;
+    }
 
     Array.prototype.forEach.call(table.tBodies, function (body) {
       Array.prototype.forEach.call(body.rows, function (row) {
@@ -156,15 +168,45 @@
         var text = data.msnti[pid] || '–';
         if (td.textContent !== text) td.textContent = text;
         var title = data.detail[pid] || '';
+
+        // Bold while a tournament is in progress; green when the live score already reaches MSNTI, red
+        // when it doesn't. Players with no score in it yet stay uncolored.
+        var liveCell = liveIdx !== -1 ? row.cells[liveIdx] : null;
+        var live = liveCell ? parseFloat(liveCell.textContent.replace(/,/g, '')) : NaN;
+        var threshold = data.thresholds[pid];
+        var ahead = !isNaN(live) && threshold !== undefined && live > threshold;
+        var behind = !isNaN(live) && threshold !== undefined && live <= threshold;
+        td.classList.toggle('msnti-live', !!data.liveId);
+        td.classList.toggle('msnti-ahead', ahead);
+        td.classList.toggle('msnti-behind', behind);
+        if (!isNaN(live)) {
+          title += ' Current score in the tournament in progress: ' + fmt(live) +
+            (ahead ? ' (enough to improve).' : ' (not enough yet).');
+        }
         if (td.title !== title) td.title = title;
       });
     });
     if (!table.hasAttribute('data-msnti-table')) table.setAttribute('data-msnti-table', '');
   }
 
+  // Colors match the site's own green and red, with lighter shades for its dark mode (a "dark" class
+  // on the body).
+  function addStyles() {
+    if (document.getElementById('msnti-style')) return;
+    var style = document.createElement('style');
+    style.id = 'msnti-style';
+    style.textContent =
+      'td[data-msnti].msnti-live { font-weight: 700; }' +
+      'td[data-msnti].msnti-ahead { color: rgb(4 120 87); }' +
+      'td[data-msnti].msnti-behind { color: rgb(185 28 28); }' +
+      '.dark td[data-msnti].msnti-ahead { color: rgb(52 211 153); }' +
+      '.dark td[data-msnti].msnti-behind { color: rgb(248 113 113); }';
+    document.head.appendChild(style);
+  }
+
   function renderError(table, err) {
     console.error('[MSNTI]', err);
-    render(table, { msnti: {}, detail: {}, headerTitle: 'MSNTI could not load: ' + err.message });
+    render(table, { msnti: {}, thresholds: {}, detail: {}, headerTitle: 'MSNTI could not load: ' + err.message });
   }
 
   // Add or repair the column on the current page. Resolves to true when a standings table was handled.
