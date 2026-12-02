@@ -29,6 +29,14 @@ score in the tournament being played that would raise each player's Result.
   best N kept, `0` = all used, `+N` = worst N dropped, with missed tournaments counted as 0). MSNTI is
   the lowest score that would still be counted, plus 1; it's 1 when the player has fewer counted results
   than that, since any score then adds to Result.
+- After MSNTI, in parentheses, is the worst finish that still earns it: `57 (T14th)`, `76 (6th)`, `1 (any)`,
+  or `(–)` when even 1st wouldn't. Match Play computes series points on its server, so the table is worked
+  out from results: for `bg_95_pct_mod_de` ("95% modified decay") points depend only on place, dropping
+  by 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, then 1 per place (100/95/90/85/81/77/73/70/67/64/62/60/58/57...),
+  and tied players share the average of their places' points, rounded half up. That reproduces all 47
+  tournaments of series 5315. Custom scoring uses the series' own points list; other scorings show no
+  place. Only two-way ties are considered; while a tournament is in progress, "any" also covers the case
+  where last place in its current field would be enough.
 - If the rightmost tournament column isn't `completed` (per `/api/tournaments/<id>`), its live scores are
   left out, because that's the tournament being played. While it's in progress, players with a score in
   that column (as the table shows it; "–" means they aren't playing) get their name, MSNTI and Result in

@@ -68,6 +68,42 @@
     });
   }
 
+  // Series points by finishing place, for scorings whose table we know: "95% modified decay", worked out
+  // from real results (drops of 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, then 1 per place, so
+  // 100/95/90/85/81/77/73/70/67/64/62/60/58/57/56...), or a custom points list. Null otherwise.
+  function pointsByPlace(d) {
+    if (d.scoring === 'bg_95_pct_mod_de') {
+      var steps = [5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2];
+      var pts = [100];
+      while (pts[pts.length - 1] > 1) pts.push(pts[pts.length - 1] - (steps[pts.length - 1] || 1));
+      return pts;
+    }
+    var custom = d.scoringCustom && d.scoringCustom.points;
+    return Array.isArray(custom) && custom.length ? custom.map(Number) : null;
+  }
+
+  function ordinal(n) {
+    var s = ['th', 'st', 'nd', 'rd'];
+    var v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
+  // The worst finish whose points still beat the threshold: a place on its own ("5th"), or a two-way tie
+  // for it ("T5th"), where the tied players share the average of the two places' points, rounded. Ties
+  // of three or more aren't considered. Returns 'any' when every finish is enough, null when none is.
+  function placeNeeded(ladder, threshold, fieldSize) {
+    var last = fieldSize ? Math.min(fieldSize, ladder.length) : ladder.length;
+    if (ladder[last - 1] > threshold) return 'any';
+    var worst = null;
+    for (var k = 0; k < last; k++) {
+      if (ladder[k] <= threshold) break;
+      worst = ordinal(k + 1);
+      if (k + 1 < last && Math.round((ladder[k] + ladder[k + 1]) / 2) > threshold) worst = 'T' + ordinal(k + 1);
+      else break;
+    }
+    return worst;
+  }
+
   function compute(d, ids, live) {
     var past = ids.filter(function (id) { return !live || id !== String(live.tournamentId); });
     // How many results count toward Result once the tournament being played is added. The setting is
@@ -90,6 +126,10 @@
       });
     });
 
+    var ladder = pointsByPlace(d);
+    // While a tournament is in progress, its field is known: if even last place would do, any finish will.
+    var fieldSize = live ? Object.keys(points[live.tournamentId] || {}).length : 0;
+
     var msnti = {};
     var thresholds = {};
     var detail = {};
@@ -110,6 +150,14 @@
       detail[pid] = threshold
         ? 'Lowest counted score: ' + fmt(threshold) + ' (' + keptText + ').'
         : 'Fewer than ' + kept + ' counted results, so any score adds to Result (' + keptText + ').';
+      if (ladder) {
+        var place = placeNeeded(ladder, threshold, fieldSize);
+        msnti[pid] += ' (' + (place || '–') + ')';
+        detail[pid] += place === 'any' ? ' Any finish is enough.'
+          : !place ? " Even 1st place wouldn't raise Result."
+          : place.charAt(0) === 'T' ? ' Needs at least a tie for ' + place.slice(1) + '.'
+          : ' Needs ' + place + ' place or better.';
+      }
     });
 
     return {
